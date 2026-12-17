@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Markets — 美股研究儀表板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<script>
+  // apply saved theme before first paint
+  document.documentElement.dataset.theme = localStorage.getItem("mm.theme") || "light";
+</script>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="tbtn menu-btn" id="menu-btn" aria-label="選單">☰</button>
+  <a class="brand" href="#markets" title="回到大盤總覽">
+    <div class="brand-mark">M</div>
+    <div><div class="brand-name">Meridian Markets</div><div class="brand-sub">美股研究儀表板</div></div>
+  </a>
+  <div class="crumb" id="nav-label">大盤總覽</div>
+  <div class="status" title=""><span id="status-dot" class="dot"></span><span id="status-text">—</span></div>
+  <button class="tbtn" id="color-btn" title="切換漲跌顏色">漲跌色</button>
+  <button class="tbtn" id="theme-btn" title="切換亮色／深色">深色</button>
+</header>
+<nav class="side" id="nav-menu"></nav>
+<main id="app"></main>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+<script src="/static/pages/markets.js"></script>
+<script src="/static/pages/technicals.js"></script>
+<script src="/static/pages/fixed-income.js"></script>
+<script src="/static/pages/heatmap.js"></script>
+<script src="/static/pages/rrg.js"></script>
+<script src="/static/pages/macro.js"></script>
+<script src="/static/pages/rebal.js"></script>
+<script src="/static/pages/company.js"></script>
+<script>boot();</script>
+</body>
+</html>
