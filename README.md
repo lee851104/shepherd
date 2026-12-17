@@ -74,6 +74,28 @@ $env:SEC_USER_AGENT = "MyDashboard you@example.com"; python server.py
 
 `seed/` 是成分股名單與市值的備份快照：GitHub 的伺服器連不上 Wikipedia／Nasdaq 時會改用它。
 
+## 即時版（Hugging Face Space）
+
+和本機版功能完全一樣（任何代號、即時價格），用 Docker 執行 `server.py`。閒置約 48 小時會休眠，再次開啟要等 1～2 分鐘。
+
+一次性設定：
+
+1. 到 https://huggingface.co 註冊，在 Settings → Access Tokens 建立一個 **Write** 權限的 token
+2. 在 GitHub repo 的 Settings → Secrets and variables → Actions：
+   - Secrets 新增 `HF_TOKEN`（貼上 token）
+   - （選用）Variables 新增 `HF_SPACE`，例如 `你的帳號/meridian-markets`；不設定就用這個預設名稱
+3. 到 Actions 頁面手動執行「部署到 Hugging Face（即時版）」，或推新的 commit
+
+Space 會自動建立，之後每次推到 `main` 都會自動同步。網址：`https://huggingface.co/spaces/<帳號>/<Space 名稱>`。
+沒設定 `HF_TOKEN` 時，這個流程會直接略過，不會失敗。
+
+也可以在任何有 Docker 的地方執行：
+
+```powershell
+docker build -t meridian .
+docker run -p 7860:7860 meridian
+```
+
 ## 指標定義
 
 - **回撤**：最新收盤距 10 年內最高收盤的 %，以及高點後的交易日數（用收盤價算，所以會跟用盤中高點的網站略有不同）

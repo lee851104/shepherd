@@ -1,6 +1,7 @@
 """Local market dashboard server.  Run:  python server.py  then open http://127.0.0.1:8050"""
 from __future__ import annotations
 
+import os
 import threading
 import traceback
 from pathlib import Path
@@ -116,4 +117,5 @@ def _warm():
 
 if __name__ == "__main__":
     threading.Thread(target=_warm, daemon=True).start()
-    uvicorn.run(app, host="127.0.0.1", port=8050)
+    # local default 127.0.0.1:8050; the Docker image (Hugging Face Space) sets HOST=0.0.0.0 PORT=7860
+    uvicorn.run(app, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8050")))

@@ -1,0 +1,31 @@
+name: 部署到 Hugging Face（即時版）
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "SPEC.md", "build_static.py", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: huggingface
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install huggingface_hub
+      - name: 上傳到 Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python deploy/hf_sync.py

@@ -1,0 +1,9 @@
+.git
+.github
+.claude
+cache
+company_data
+dist
+__pycache__
+*.pyc
+build_static.py
